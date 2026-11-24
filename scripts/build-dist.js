@@ -13,10 +13,6 @@ const DIST = path.join(ROOT, 'dist');
 // Runtime files and directories that make up the live site.
 const RUNTIME = [
   'index.html',
-  'archive.html',
-  'inventory.html',
-  'switcher.html',
-  'presenter.html',
   'archive/index.html',
   'inventory/index.html',
   'switcher/index.html',

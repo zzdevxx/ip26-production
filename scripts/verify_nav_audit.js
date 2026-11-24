@@ -3,13 +3,9 @@ const path = require('path');
 
 const files = [
   'index.html',
-  'archive.html',
   'archive/index.html',
-  'inventory.html',
   'inventory/index.html',
-  'switcher.html',
   'switcher/index.html',
-  'presenter.html',
   'presenter/index.html'
 ];
 
@@ -77,7 +73,7 @@ files.forEach(file => {
 
 console.log('\n================================');
 if (allPassed) {
-  console.log('SUCCESS: ALL 7 PAGES PASSED NAVIGATION AUDIT 100%!');
+  console.log(`SUCCESS: ALL ${files.length} PAGES PASSED NAVIGATION AUDIT 100%!`);
 } else {
   console.error('ERROR: AUDIT FAILED!');
   process.exit(1);
