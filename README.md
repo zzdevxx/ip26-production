@@ -786,6 +786,10 @@ Simulator live projection & broadcast lower-third terintegrasi untuk melatih ope
 
 ---
 
+## 🔐 Catatan Keamanan Kredensial
+
+`app.js` dan `scripts/backup-db.js` memuat URL Supabase dan **anon key** yang memang publik by design (`role: "anon"`). Lindungannya adalah Row Level Security Supabase: tabel tanpa RLS dapat dibaca klien mana pun yang memegang key ini, jadi RLS wajib aktif pada semua tabel inventaris sebelum data produksi dipakai. Key `service_role` tidak boleh pernah masuk repo ini. Topik `ntfy.sh` bersifat terbuka dan hanya dipakai untuk relay status checklist, bukan untuk data sensitif.
+
 ## 🔒 License & Operational Policy
 
 ```text
