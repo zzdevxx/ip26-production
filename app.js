@@ -578,9 +578,11 @@ document.addEventListener('DOMContentLoaded', () => {
     syncStatusText.textContent = message;
   }
 
-  // Default Project Supabase Credentials (Zero-Config for all crew members)
-  const DEFAULT_SUPABASE_URL = 'https://ssbkhhnnzwuykyeznpwd.supabase.co';
-  const DEFAULT_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzYmtoaG5uend1eWt5ZXpucHdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MDQ1NzcsImV4cCI6MjEwMjk4MDU3N30.-zGe_xWDTBmo604VS39jl8o7YvhEQYb3fZvCV-fcEbk';
+  // Cloud sync note: the previous Supabase project (ssbkhhnnzwuykyeznpwd) is
+  // decommissioned and no longer resolves, so no DB client is configured here.
+  // The app runs offline-first (localStorage) and syncs between crew devices
+  // through the ntfy.sh relay below. No database credentials live in this file.
+  const CLOUD_DB_CONFIGURED = false;
 
   // Layer 2: ntfy.sh Realtime Cloud Relay (SSE Pub/Sub Zero-Setup)
   const NTFY_TOPIC = "ip26_checklist_sync_2026";
@@ -717,8 +719,12 @@ document.addEventListener('DOMContentLoaded', () => {
     filterInventory();
   }
 
-  // Always initialize Cloud Layers automatically
-  initSupabase(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_KEY);
+  // Cloud layer: DB client is decommissioned; initialize relay + offline store.
+  if (CLOUD_DB_CONFIGURED) {
+    initSupabase(undefined, undefined);
+  } else {
+    setSyncStatus('offline', 'Mode Offline (Penyimpanan Lokal + ntfy)');
+  }
   initNtfyRelay();
 
   // Direct Batch Action Handlers (Auto-executing with inline feedback on Inventory mobile, timed toast on desktop)
